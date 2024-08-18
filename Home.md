@@ -17,3 +17,8 @@
 - [Getting Started > モーダル広告](aaa)
 - [Getting Started > 動画広告](aaa)
 - [リファレンス](aaa)
+
+
+## 共通
+
+- [審査完了前の動作確認について]
