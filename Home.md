@@ -4,7 +4,7 @@
 
 ## iOS 
 
-- [iOS SDKインストール手順](aaa)
+- [iOS SDKインストール手順]
 - [Getting Started > バナー広告](aaa)
 - [Getting Started > モーダル広告](aaa)
 - [Getting Started > 動画広告](aaa)
