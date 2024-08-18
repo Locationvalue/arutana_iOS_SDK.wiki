@@ -5,9 +5,9 @@
 ## iOS 
 
 - [SDKインストール手順_iOS](SDKインストール手順_iOS)
-- [Getting Started > バナー広告](aaa)
-- [Getting Started > モーダル広告](aaa)
-- [Getting Started > 動画広告](aaa)
+- [Getting Started > バナー広告](バナー広告導入手順_iOS)
+- [Getting Started > モーダル広告](モーダル広告導入手順_iOS)
+- [Getting Started > 動画広告](動画広告導入手順_iOS)
 - [リファレンス](aaa)
 
 ## Android
