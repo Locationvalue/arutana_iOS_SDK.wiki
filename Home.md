@@ -14,7 +14,7 @@
 
 ## Android
 
-- [SDKインストール手順](SDKインストール手順_iOS)
+- [SDKインストール手順](SDKインストール手順_Android)
 - [Getting Started > バナー広告](バナー広告導入手順_Android)
 - [Getting Started > モーダル広告](モーダル広告導入手順_Android)
 - [Getting Started > 動画広告](動画広告導入手順_Android)
