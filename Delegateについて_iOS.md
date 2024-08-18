@@ -58,3 +58,19 @@ func arutanaManagerViewControllerDidTapAd(_ arutanaManagerViewController: Arutan
 - (void)ArutanaManagerViewControllerDidTapAd:(ArutanaManagerViewController *)arutanaManagerViewController
 ```
 
+## 広告表示終了
+
+広告を閉じたタイミングで呼び出されます。<br>
+アプリ内で複数の UIWindow インスタンスが解放されず残っている場合、このタイミングで表示を整理する必要があります。
+
+### Swift
+
+```
+func arutanaInterstitialClose()
+```
+
+### Objective-C
+
+```
+- (void)ArutanaInterstitialClose
+```
