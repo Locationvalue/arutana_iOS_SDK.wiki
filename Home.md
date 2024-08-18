@@ -9,7 +9,7 @@
 - [Getting Started > モーダル広告](モーダル広告導入手順_iOS)
 - [Getting Started > 動画広告](動画広告導入手順_iOS)
 - [Delegateについて](Delegateについて_iOS)
-- [リファレンスマニュアル](リファレンスマニュアル_Android)
+- [リファレンスマニュアル](リファレンスマニュアル_iOS)
 - [審査完了前の動作確認について](審査完了前の動作確認について_iOS)
 
 ## Android
