@@ -30,3 +30,14 @@ public void onClickAd()
 ```
 
 
+# 広告表示終了
+
+広告を閉じたタイミングで呼び出されます。
+
+## Java
+
+```
+public void onCloseInterstitial()
+```
+
+
