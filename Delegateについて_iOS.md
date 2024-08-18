@@ -60,7 +60,7 @@ func arutanaManagerViewControllerDidTapAd(_ arutanaManagerViewController: Arutan
 
 ## 広告表示終了
 
-広告を閉じたタイミングで呼び出されます。<br>
+広告を閉じたタイミングで呼び出されます。
 アプリ内で複数の UIWindow インスタンスが解放されず残っている場合、このタイミングで表示を整理する必要があります。
 
 ### Swift
