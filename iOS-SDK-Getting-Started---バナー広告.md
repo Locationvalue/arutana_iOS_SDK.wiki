@@ -26,21 +26,18 @@ iOS 14.0 以降
 2. ダウンロードした ZIP ファイルを解凍します。 `Arutana.xcframework` ディレクトリが存在することを確認します。
 3. `Arutana.xcframework` ディレクトリを、XCodeのプロジェクトに追加します。XCodeのプロジェクトナビゲータの任意の場所にドラッグ&ドロップするか、右クリック > Add Files to ... を選択し、"Copy items if needed"にチェックがついていることを確認して、Finish を押します。
 4. リンクした Arutana.xcframework の Embed を選択します。インストールする Arutana SDK により、設定値の指定が異なります。誤った指定をおこなっている場合、ケースによってはアプリ起動時にクラッシュが発生いたしますので、必ずご確認ください。
-
     1. Xcode のプロジェクト設定画面を開いてください
     2. 該当のアプリのターゲットを選択してください
     3. General タブを選択し、Frameworks, Libraries, and Embedded Content までスクロールしてください
     4. リンクしている Arutana.xcframework の Embed を Embed & Sign を選択し、ビルドをおこなってください
 
-# 2. 広告表示を実装する
+## 2. 広告表示を実装する
 
-広告を配置する View を作成します。以下の例では下部中央を指定しています。<br>
+広告を配置する View を作成します。以下の例では下部中央を指定しています。
 AutoLayout の制約は、広告のサイズに合わせて設定してください。
 
-img
-
-1\. 広告を表示する View や ViewController 等で Arutana/ArutanaManagerViewController.h をインポートします。<br>
-2\. 広告表示用の View(サンプルコードだと self.adView が該当します)を self.view に addSubView して追加 または StoryBoard にて追加していただき、広告リクエストをする前に配置させておきます。<br>
+1. 広告を表示する View や ViewController 等で Arutana/ArutanaManagerViewController.h をインポートします。
+2. 広告表示用の View(サンプルコードだと self.adView が該当します)を self.view に addSubView して追加 または StoryBoard にて追加していただき、広告リクエストをする前に配置させておきます。<br>
 3\. ArutanaManagerViewController クラスのインスタンスを生成します。<br>
 4\. 広告リクエストを行います。<br>
 5\. viewDidAppear で広告のローテーション再開を行います。<br>
