@@ -10,15 +10,14 @@
 - [Getting Started > 動画広告](動画広告導入手順_iOS)
 - [Delegateについて](Delegateについて_iOS)
 - [リファレンス](aaa)
+- [審査完了前の動作確認について](審査完了前の動作確認について_iOS)
 
 ## Android
 
-- [Getting Started > バナー広告](aaa)
-- [Getting Started > モーダル広告](aaa)
-- [Getting Started > 動画広告](aaa)
+- [SDKインストール手順](SDKインストール手順_iOS)
+- [Getting Started > バナー広告](バナー広告導入手順_Android)
+- [Getting Started > モーダル広告](モーダル広告導入手順_Android)
+- [Getting Started > 動画広告](動画広告導入手順_Android)
+- [Delegateについて](Delegateについて_Android)
 - [リファレンス](aaa)
-
-
-## 共通
-
-- [審査完了前の動作確認について](審査完了前の動作確認について)
+- [審査完了前の動作確認について](審査完了前の動作確認について_Android)
