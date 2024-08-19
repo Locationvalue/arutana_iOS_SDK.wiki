@@ -16,7 +16,9 @@ iOS 14.0 以降
 
 1. 次の行をプロジェクトの Podfile に追加します。
 
-   pod 'Arutana'
+```bash
+pod 'Arutana', git: 'https://github.com/Locationvalue/arutana_iOS_SDK'
+```
 
 2. コンソールにて `pod install` を実行します。
 
