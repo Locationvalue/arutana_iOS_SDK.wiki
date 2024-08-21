@@ -53,33 +53,6 @@ UIViewController<br>
 
 広告サイズを指定します。
 
-#### adOrigin
-
-```
-@property (nonatomic, assign, setter=setAdOrigin:) CGPoint adOrigin;
-```
-
-広告の表示位置を設定します。
-
-#### adScale
-
-```
-@property (nonatomic, assign, setter=setAdScale:) float adScale;
-```
-
-広告の拡大縮小比率を設定します。
-adScale は loadRequest よりも先に設定してください。
-例：横 320× 縦 50 の広告を 2.0 倍に拡大する場合
-
-```
-self.arutana = [[ArutanaManagerViewController alloc] initWithLocationID:@"xxxxxx"
-                                                                 adType:kArutana_AdType_Free
-                                                     rootViewController:self];
-[self.arutana addAdContainerView:self.adView];
-self.arutana.adSize = CGSizeMake(600, 100);
-self.arutana.adScale = 2.0;
-```
-
 ### Methods
 
 #### initWithLocationID:adType:rootViewController:
@@ -128,8 +101,8 @@ ARTNManagerViewController のインスタンス
 - (void)setEnableTestMode:(BOOL)isTest
 ```
 
-テストモードを有効にします。<br>
-テストモードのままリリースしないようご注意ください。<br>
+テストモードを有効にします。
+テストモードのままリリースしないようご注意ください。
 配信する広告によっては収益発生のない場合があります。<br>
 
 #### Parameters
@@ -160,43 +133,11 @@ ARTNManagerViewController のインスタンス
 
 広告のロードを開始します。
 
-#### pauseRefresh
-
-```
-- (void)pauseRefresh
-```
-
-広告のローテーションを停止します。
-
-#### resumeRefresh
-
-```
-- (void)resumeRefresh
-```
-
-広告をリロードしてローテーションを再開します。
-
-#### resumeRefreshTimer
-
-```
-- (void)resumeRefreshTimer;
-```
-
-広告のローテーションを再開します。
-
-#### setAutomaticallyRemoveOnReload:
-
-```
-- (void)setAutomaticallyRemoveOnReload:(UIView *)view
-```
-
-ローテーション時に自動的に削除する View を指定します。
-
 #### Parameters
 
 - view
 
-ネイティブ広告を配置している View
+広告を配置している View
 
 # ArutanaManagerViewControllerDelegate
 
@@ -309,14 +250,6 @@ NSObject<br>
 - (void)setWitdh:(double *)width
 ```
 
-広告幅を設定します。
-
-#### Parameters
-
-- width
-
-広告幅
-
 #### setLocationId:
 
 ```
@@ -330,50 +263,6 @@ NSObject<br>
 - y
 
 広告表示位置
-
-#### setSpan:
-
-```
-- (void)setSpan:(int)span
-```
-
-広告のリロード間隔を設定します。
-
-#### Parameters
-
-- span
-
-表示回数
-
-たとえば`span`に"2"を指定した場合、3 回に 1 回広告のロードが行われます。
-
-#### setSpan:isPercentage:
-
-```
-- (void)setSpan:(int)span isPercentage:(BOOL)isPercentage
-```
-
-広告のリロード間隔を設定します。
-
-#### Parameters
-
-- span
-
-表示確率
-
-- isPercentage
-
-パーセンテージで span を指定する場合は YES
-
-たとえば`span` : "50"、`isPercentage` : "YES"を指定した場合、50%の確率で広告のロードが行われます。
-
-#### setPreventAccidentClick:
-
-```
-- (void)setPreventAccidentClick:(BOOL)preventAccidentClick
-```
-
-誤タップの防止のための、確認アラートを表示します。
 
 #### setEnableTestMode:
 
@@ -441,11 +330,7 @@ ArutanaManagerViewControllerDelegate<br>
 
 広告サイズ
 
-- ArutanaAdType_Sp……320x50
-- ArutanaAdType_Large……320×100
-- ArutanaAdType_Rect……300×200
-- ArutanaAdType_Tablet……728x90
-- ArutanaAdType_Free……フリーサイズ
+- ArutanaAdType_Sp……320x100
 
 # kArutanaErrorCode
 
