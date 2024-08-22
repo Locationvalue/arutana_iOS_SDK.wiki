@@ -250,7 +250,7 @@ NSObject<br>
 - (void)setWitdh:(double *)width
 ```
 
-#### setLocationId:
+#### setOffsetY:
 
 ```
 - (void)setOffsetY:(NSString *)y
