@@ -19,181 +19,94 @@ iOS 14.0 以降
 広告を配置する View を作成します。
 AutoLayout の制約は、広告のサイズに合わせて設定してください。
 
-img
+1. 広告を表示する View や ViewController 等のヘッダーファイル内で`Arutana/ArutanaVIAdManager.h`をインポートします。
+1. ArutanaVIAdManager クラスのインスタンスを生成します。
+1. 広告表示用の View(サンプルコードだと self.adWrapperView が該当します)を self.view に addSubView して追加 または StoryBoard にて追加していただき、広告リクエストをする前に配置させておきます。
+1. 広告リクエストを行います。
+1. ViewController の dealloc で、インスタンスの破棄をします。delegate への nil セットを忘れないようご注意ください。
+1. delegate メソッドを実装してください。
 
-1\. 広告を表示する View や ViewController 等のヘッダーファイル内で`Arutana/ArutanaInterstitial.h`をインポートします。<br>
-2\. ArutanaInterstitial クラスのインスタンスを生成します。<br>
-3\. delegate メソッドを実装します。<br>
-4\. 最前面にある UIViewController を rootViewController にセットします。<br>
-5\. 任意のタイミングで広告リクエスト`preload`を行います。<br>
-6\. `ArutanaManagerViewControllerReceiveAd`にて広告取得に成功したら広告表示`show`を行います。<br>
-7\. ViewController の dealloc で、インスタンスの破棄をします。<br>
-delegate への nil セットを忘れないようご注意ください。
+# サンプルコード
 
-<br>
-
-# 2. 広告表示を実装する
-
-広告を配置する View を作成します。以下の例では下部中央を指定しています。<br>
-AutoLayout の制約は、広告のサイズに合わせて設定してください。
-
-img
-
-1\. 広告を表示する View や ViewController 等で Arutana/ArutanaManagerViewController.h をインポートします。<br>
-2\. 広告表示用の View(サンプルコードだと self.adView が該当します)を self.view に addSubView して追加 または StoryBoard にて追加していただき、広告リクエストをする前に配置させておきます。<br>
-3\. ArutanaManagerViewController クラスのインスタンスを生成します。<br>
-4\. 広告リクエストを行います。<br>
-5\. viewDidAppear で広告のローテーション再開を行います。<br>
-画面切り替えで本処理を走らせたくない場合はバックグラウンドからの復帰時に行ってください。<br>
-6\. ViewController の dealloc で、インスタンスの破棄をします。<br>
-delegate への nil セットを忘れないようご注意ください。<br>
-7\. delegate メソッドを実装してください。<br>
-
-## Code {.tabset}
-
-### Swift
+## Swift
 
 ```
 import UIKit
 import Arutana
 
-class MovieAdsSwiftViewController: UIViewController {
-
-    private var interstitial: ArutanaInterstitial?
-
+class AdViewController: UIViewController {
+    @IBOutlet private weak var adWrapperView: UIView!
+    
+    @IBOutlet weak var adView: UIView!
+    private var movieAd:ArutanaMovieAd?;
+    
     override func viewDidLoad() {
         super.viewDidLoad()
-
-        interstitial = ArutanaInterstitial()
-        interstitial?.setLocationId("48549")    // 管理画面から払い出された広告枠ID
-        interstitial?.setUserId("userid1234")      // ユーザーID（MC）
-        interstitial?.delegate = self
-        interstitial?.rootViewController = self
+        // Do any additional setup after loading the view.
+        self.movieAd = ArutanaMovieAd();
+        self.movieAd?.setLocationID("48549");    // 管理画面から払い出された広告枠ID
+        self.movieAd?.delegate = self
+        self.movieAd?.setEnableTestMode(true);
+        self.movieAd?.rootViewController = self;
+        
+        //
+        
+        self.movieAd?.preload();
     }
-
-    override func didReceiveMemoryWarning() {
-        super.didReceiveMemoryWarning()
-        // Dispose of any resources that can be recreated.
-    }
-
-    @IBAction func didTapPreloadButton(_ sender: Any) {
-        // 広告リクエスト
-        interstitial?.preload()
-    }
-
-    @IBAction func didTapShowButton(_ sender: Any) {
-        // 広告表示
-        interstitial?.show()
-    }
-
+    
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         // 広告非表示
-        interstitial?.dismiss()
+//        self.movieAd?.dismiss()
     }
-
-}
-
-extension MovieAdsSwiftViewController: ArutanaInterstitialDelegate {
-
-    func arutanaManagerViewControllerReceiveAd(_ arutanaManagerViewController: ArutanaManagerViewController!) {
-        print("Received an ad.")
+    
+    @IBAction func onClick(_ sender: Any) {
+        // 広告リクエスト
+        self.movieAd?.show();
     }
-
-    func arutanaManagerViewControllerFailed(toReceiveAd arutanaManagerViewController: ArutanaManagerViewController!, code: kArutanaErrorCode) {
-        print("Failed to receive an ad.")
-        // エラー時のリトライは特段の理由がない限り必ず記述するようにしてください。
-        switch code {
-        case .arutanaErrorCodeNeedConnection, // ネットワーク不通
-            .arutanaErrorCodeExceedLimit, // エラー多発
-            .arutanaErrorCodeNoAd: // 広告レスポンスなし
-            break
-        default:
-            arutanaManagerViewController.loadRequest()
-        }
-    }
-
-    func arutanaManagerViewControllerDidTapAd(_ arutanaManagerViewController: ArutanaManagerViewController!) {
-        print("Did tap ad.")
-    }
-
-    func arutanaInterstitialClose() {
-        print("Closed interstitial ads")
-    }
-
 }
 ```
 
-### Objective-C
+## Objective-C
 
 ```
-#import "MovieAdsObjCViewController.h"
-#import <Arutana/ArutanaMovie.h>
+#import "AdViewController.h"
+#import <Arutana/Arutana-Swift.h>
+#import <Arutana/ArutanaConstants.h>
 
-@interface MovieAdsObjCViewController () <ArutanaInterstitialDelegate>
-
-@property (nonatomic) ArutanaInterstitial *interstitial;
-
+@interface AdViewController () <ArutanaVIAdManagerDelegate>
+@property (weak, nonatomic) IBOutlet UIView *adWrapperView;
+@property (nonatomic) ArutanaVIAdManager *manager;
 @end
 
-@implementation MovieAdsObjCViewController
-
+@implementation AdViewController
 - (void)viewDidLoad {
     [super viewDidLoad];
-
-    self.interstitial = [[ArutanaInterstitial alloc] init];
-    [self.interstitial setLocationId:@"48549"]; // 管理画面から払い出された広告枠ID
-    [self.interstitial setUserId:@"userid1234"];     // ユーザーID（MC）
-    self.interstitial.delegate = self;
-    self.interstitial.rootViewController = self;
+    // Do any additional setup after loading the view.
+    self.manager = [[ArutanaVIAdManager alloc] initWithPubId:@"1" delegate:self];
+    [self.manager setPreloadType:kArutanaVPreloadTypeAll];
+    [self.manager load];
 }
 
-- (IBAction)didTapPreloadButton:(id)sender {
-    // 広告リクエスト
-    [self.interstitial preload];
+/*
+ #pragma mark - Navigation
+ 
+ // In a storyboard-based application, you will often want to do a little preparation before navigation
+ - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
+ // Get the new view controller using [segue destinationViewController].
+ // Pass the selected object to the new view controller.
+ }
+ */
+- (UIViewController * _Nonnull)viewControllerForPresentingModalView {
+    return self;
 }
 
-- (IBAction)didTapShowButton:(id)sender {
-    // 広告表示
-    [self.interstitial show];
+- (void)onReadyToPlayAd {
+    [self.manager showAdForViewWithView:self.adWrapperView];
 }
 
-- (void)viewDidDisappear:(BOOL)animated {
-    [super viewDidDisappear:animated];
-    // 広告非表示
-    [self.interstitial dismiss];
-}
-
-- (void)dealloc {
-    self.interstitial.delegate = nil;
-    self.interstitial = nil;
-}
-
-- (void)ArutanaManagerViewControllerReceiveAd:(ArutanaManagerViewController *)arutanaManagerViewController {
-    NSLog(@"Received an ad.");
-}
-
-- (void)ArutanaManagerViewControllerFailedToReceiveAd:(ArutanaManagerViewController *)arutanaManagerViewController
-                                             code:(kArutanaErrorCode)code {
-    NSLog(@"Failed to receive an ad.");
-    // エラー時のリトライは特段の理由がない限り必ず記述するようにしてください。
-    switch (code) {
-        case kArutanaErrorCodeNeedConnection:   // ネットワーク不通
-        case kArutanaErrorCodeExceedLimit:      // エラー多発
-        case kArutanaErrorCodeNoAd:             // 広告レスポンスなし
-            break;
-        default:
-            [arutanaManagerViewController loadRequest];
-            break;
-    }
-}
-
-- (void)ArutanaManagerViewControllerDidTapAd:(ArutanaManagerViewController *)arutanaManagerViewController {
-    NSLog(@"Did tap ad.");
-}
-
-- (void)ArutanaInterstitialClose {
-    NSLog(@"Closed interstitial ads.");
+- (void)onCloseAd {
+    [self.manager removeAd];
 }
 
 @end
