@@ -44,43 +44,27 @@ class ViewController: UIViewController {
         // Do any additional setup after loading the view.
         self.interstitial = ArutanaInterstitial()
         self.interstitial?.setLocationID("広告枠ID");    // 管理画面から払い出された広告枠ID
-        self.interstitial?.setUserId("ユーザーID")      // ユーザーID（
-        self.interstitial?.delegate = self
+        self.interstitial?.setUserId("ユーザーID")      // ユーザーID
         self.interstitial?.setEnableTestMode(true);
+        self.interstitial?.delegate = self
         self.interstitial?.rootViewController = self;
+        self.interstitial?.preload() // 広告表示を準備する
     }
     
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
-        // 広告非表示
-        self.interstitial?.dismiss()
-    }
-    
-    @IBAction func didTapPreloadButton(_ sender: Any) {
-        print("didTapPreloadButton");
-        // 広告リクエスト
-        self.interstitial?.preload()
-    }
-
-    @IBAction func didTapShowButton(_ sender: Any) {
-        print("didTapShowButton");
-        // 広告表示
-        _ = self.interstitial?.show()
-    }
-
-    @IBAction func tap(_ sender: Any) {
-        print("tap");
+        self.interstitial?.dismiss() // 画面が閉じられた場合、広告を削除する
     }
 }
 
 extension ViewController:ArutanaInterstitialDelegate {
     func arutanaInterstitialReceiveAd(arutanaInterstitial: Arutana.ArutanaInterstitial) {
-        print("Received an ad.");
+        print("表示する広告の準備が完了した際に呼ばれます。");
+        _ = self.interstitial?.show() // 広告を表示
     }
     
     func arutanaInterstitialFailedToReceiveAd(arutanaInterstitial: Arutana.ArutanaInterstitial, code: kArutanaErrorCode) {
-        print("Failed to receive an ad.");
-        // エラー時のリトライは特段の理由がない限り必ず記述するようにしてください。
+        print("表示する広告の準備が失敗した際に呼ばれます。");
         switch code {
         case .arutanaErrorCodeNeedConnection,
                 .arutanaErrorCodeExceedLimit,
@@ -100,11 +84,11 @@ extension ViewController:ArutanaInterstitialDelegate {
     }
     
     func arutanaInterstitialDidTapAd(arutanaInterstitial: Arutana.ArutanaInterstitial) {
-        print("Did tap an ad.");
+        print("広告がタップされた際に呼ばれます。");
     }
     
     func arutanaInterstitialClose() {
-        print("Closed interstitial ads");
+        print("広告が閉じられた場合に呼ばれます。");
     }
 }
 
@@ -127,51 +111,37 @@ extension ViewController:ArutanaInterstitialDelegate {
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    // Do any additional setup after loading the view.
     self.interstitial = [[ArutanaInterstitial alloc] init];
     [self.interstitial setLocationID:@"広告枠ID"]; // 管理画面から払い出された広告枠ID
     [self.interstitial setUserID:@"ユーザーID"];
-    self.interstitial.delegate = self;
     [self.interstitial setEnableTestMode:YES];
+    self.interstitial.delegate = self;
     self.interstitial.rootViewController = self;
-}
-
-- (IBAction)didTapPreloadButton:(id)sender {
-    // 広告リクエスト
-    [self.interstitial preload];
-}
-
-- (IBAction)didTapShowButton:(id)sender {
-    // 広告表示
-    [self.interstitial show];
+    [self.interstitial preload]; // 広告の表示準備を開始
 }
 
 - (void)arutanaInterstitialReceiveAdWithArutanaInterstitial:(ArutanaInterstitial * _Nonnull)arutanaInterstitial {
-    NSLog(@"Received an ad.");
+    NSLog(@"広告の表示準備が完了した際に呼ばれます。");
+    [self.interstitial show];
+
 }
 - (void)arutanaInterstitialFailedToReceiveAdWithArutanaInterstitial:(ArutanaInterstitial * _Nonnull)arutanaInterstitial code:(kArutanaErrorCode)code {
-    NSLog(@"Failed to receive an ad.");
-    // エラー時のリトライは特段の理由がない限り必ず記述するようにしてください。
-    
+    NSLog(@"広告の表示準備に失敗した際に呼ばれます。");
     switch (code) {
         case kArutanaErrorCodeNeedConnection:// ネットワーク不通
         case kArutanaErrorCodeExceedLimit:// エラー多発
         case kArutanaErrorCodeNoAd:// 広告レスポンスなし
-            //non
-            break;
         case kArutanaErrorCodeUnknown:
         case kArutanaErrorCodeCommunicationError:
         case kArutanaErrorCodeReceivedFiller:
         case kArutanaErrorCodeTemplateFailed:
-            //ArutanaManagerViewControllerは使わない？
-//            [arutanaManagerViewController loadRequest];
             break;
     }
 }
 - (void)arutanaInterstitialDidTapAdWithArutanaInterstitial:(ArutanaInterstitial * _Nonnull)arutanaInterstitial {
-    NSLog(@"Did tap an ad.");
+    NSLog(@"広告がタップされた際に呼ばれます。");
 }
 - (void)arutanaInterstitialClose {
-    NSLog(@"Closed interstitial ads.");
+    NSLog(@"広告が閉じられた場合に呼ばれます。");
 }
 ```
