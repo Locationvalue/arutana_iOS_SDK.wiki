@@ -42,72 +42,142 @@ class AdViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        // Do any additional setup after loading the view.
         self.movieAd = ArutanaMovieAd();
         self.movieAd?.setLocationID("48549");    // 管理画面から払い出された広告枠ID
-        self.movieAd?.delegate = self
         self.movieAd?.setEnableTestMode(true);
+        self.movieAd?.delegate = self
         self.movieAd?.rootViewController = self;
-        
-        //
-        
-        self.movieAd?.preload();
+        self.movieAd?.preload(); // 広告の表示準備を開始
     }
     
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
-        // 広告非表示
-//        self.movieAd?.dismiss()
+        self.movieAd?.dismiss() // 画面が終了した際は広告を削除する
+    }
+ 
+}
+
+// delegate
+extension ViewController:ArutanaMovieAdDelegate {
+    func arutanaMovieNonad() {
+        print("表示する広告がない場合に呼ばれます。");
     }
     
-    @IBAction func onClick(_ sender: Any) {
-        // 広告リクエスト
-        self.movieAd?.show();
+    func arutanaMovieReceiveAd() {
+        print("表示する広告の準備が完了した場合に呼ばれます。");
+        _ = self.movieAd?.show(); // 広告を表示
     }
+    
+    func arutanaMovieShowAd() {
+        print("広告の表示に成功した際に呼ばれます。");
+    }
+    
+    func arutanaMovieDidTapAd() {
+        print("広告がクリックされた際に呼ばれます。");
+    }
+    
+    func arutanaMovieClose() {
+        print("広告が閉じられた際に呼ばれます。");
+    }
+    
+    func arutanaMovieStartFull() {
+        print("動画広告の全画面表示が開始した際に呼ばれます。");
+    }
+    
+    func arutanaMovieEndFull() {
+        print("動画広告の全画面表示が終了した際に呼ばれます。");
+    }
+    
+    func arutanaMovieFailedToReceiveAd(code: kArutanaErrorCode) {
+        print("表示する広告の準備に失敗した際に呼ばれます。")
+        switch code {
+        case .arutanaErrorCodeCommunicationError,
+                .arutanaErrorCodeExceedLimit,
+                .arutanaErrorCodeNoAd:
+            break;
+        case .arutanaErrorCodeUnknown:
+            break;
+        case .arutanaErrorCodeReceivedFiller:
+            break;
+        case .arutanaErrorCodeNeedConnection:
+            break;
+        case .arutanaErrorCodeTemplateFailed:
+            break;
+        @unknown default:
+            break;
+        }
+    }
+        
 }
+
 ```
 
 ## Objective-C
 
 ```
-#import "AdViewController.h"
+//
+//  ViewController.m
+//  MovieAdsObjC
+//
+//  Created by ARUTANA.
+//
+
+#import "ViewController.h"
 #import <Arutana/Arutana-Swift.h>
 #import <Arutana/ArutanaConstants.h>
 
-@interface AdViewController () <ArutanaVIAdManagerDelegate>
-@property (weak, nonatomic) IBOutlet UIView *adWrapperView;
-@property (nonatomic) ArutanaVIAdManager *manager;
+@interface ViewController () <ArutanaMovieAdDelegate>
+@property (nonatomic) ArutanaMovieAd *movieAd;
 @end
 
-@implementation AdViewController
+@implementation ViewController
+
 - (void)viewDidLoad {
     [super viewDidLoad];
-    // Do any additional setup after loading the view.
-    self.manager = [[ArutanaVIAdManager alloc] initWithPubId:@"1" delegate:self];
-    [self.manager setPreloadType:kArutanaVPreloadTypeAll];
-    [self.manager load];
+    
+    self.movieAd = [[ArutanaMovieAd alloc] init];
+    [self.movieAd setLocationId:@"広告枠ID"];// 管理画面から払い出された広告枠ID
+    [self.movieAd setUserId:@"ユーザーID"]; // ユーザーの会員ID
+    [self.movieAd setEnableTestMode:YES];
+    self.movieAd.delegate = self;
+    self.movieAd.rootViewController = self;
+    
+    [self.movieAd preload]; // 広告の表示準備を開始
 }
 
-/*
- #pragma mark - Navigation
- 
- // In a storyboard-based application, you will often want to do a little preparation before navigation
- - (void)prepareForSegue:(UIStoryboardSegue *)segue sender:(id)sender {
- // Get the new view controller using [segue destinationViewController].
- // Pass the selected object to the new view controller.
- }
- */
-- (UIViewController * _Nonnull)viewControllerForPresentingModalView {
-    return self;
+- (void)arutanaMovieNonad {
+    NSLog(@"表示する広告がない場合に呼ばれます。");
 }
 
-- (void)onReadyToPlayAd {
-    [self.manager showAdForViewWithView:self.adWrapperView];
+- (void)arutanaMovieReceiveAd {
+    NSLog(@"表示する広告の準備が完了した場合に呼ばれます。");
+    [self.movieAd show]; // 広告を表示します
 }
 
-- (void)onCloseAd {
-    [self.manager removeAd];
+- (void)arutanaMovieShowAd {
+    NSLog(@"広告が表示された場合に呼ばれます。");
+}
+
+- (void)arutanaMovieDidTapAd {
+    NSLog(@"広告がタップされた場合に呼ばれます。");
+}
+
+- (void)arutanaMovieClose {
+    NSLog(@"広告が閉じられた場合に呼ばれます。");
+}
+
+- (void)arutanaMovieStartFull {
+    NSLog(@"動画広告の全画面表示が開始した場合に呼ばれます。");
+}
+
+- (void)arutanaMovieEndFull {
+    NSLog(@"動画広告の全画面表示が終了した場合に呼ばれます。");
+}
+
+- (void)arutanaMovieFailedToReceiveAdWithCode:(kArutanaErrorCode)code {
+    NSLog(@"表示する広告の準備に失敗した場合に呼ばれます。");
 }
 
 @end
+
 ```
