@@ -120,12 +120,13 @@ extension ViewController:ArutanaInterstitialDelegate {
     [self.interstitial preload]; // 広告の表示準備を開始
 }
 
-- (void)arutanaInterstitialReceiveAdWithArutanaInterstitial:(ArutanaInterstitial * _Nonnull)arutanaInterstitial {
+- (void)arutanaInterstitialReceiveAd:(ArutanaInterstitial * _Nonnull)arutanaInterstitial {
     NSLog(@"広告の表示準備が完了した際に呼ばれます。");
     [self.interstitial show];
 
 }
-- (void)arutanaInterstitialFailedToReceiveAdWithArutanaInterstitial:(ArutanaInterstitial * _Nonnull)arutanaInterstitial code:(kArutanaErrorCode)code {
+
+- (void)arutanaInterstitialFailedToReceiveAd:(ArutanaInterstitial * _Nonnull)arutanaInterstitial code:(kArutanaErrorCode)code {(kArutanaErrorCode)code {
     NSLog(@"広告の表示準備に失敗した際に呼ばれます。");
     switch (code) {
         case kArutanaErrorCodeNeedConnection:// ネットワーク不通
@@ -138,10 +139,12 @@ extension ViewController:ArutanaInterstitialDelegate {
             break;
     }
 }
-- (void)arutanaInterstitialDidTapAdWithArutanaInterstitial:(ArutanaInterstitial * _Nonnull)arutanaInterstitial {
+
+- (void)arutanaInterstitialDidTapAd:(ArutanaInterstitial * _Nonnull)arutanaInterstitial {
     NSLog(@"広告がタップされた際に呼ばれます。");
 }
-- (void)arutanaInterstitialClose {
+
+- (void)arutanaInterstitialClose:(ArutanaInterstitial * _Nonnull)arutanaInterstitial {
     NSLog(@"広告が閉じられた場合に呼ばれます。");
 }
 ```
