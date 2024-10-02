@@ -1,22 +1,50 @@
-# はじめに
+# 広告SDK導入手順
 
-開発環境に Xcode を使用することを前提とします。
+---
 
-# 対応バージョン
+## はじめに
 
-- Xcode 13.0 以降
-- iOS 13.0 以降
+このドキュメントでは、iOS向けの広告SDKを導入するための手順を説明します。本手順は、Xcodeを使用するiOS開発環境を前提としています。以下の対応バージョンに基づいてSDKを導入してください。
 
+---
 
-# 導入手順
+## 対応バージョン
 
-## 1.SDK をダウンロードする
+- **Xcode**：13.0 以降
+- **iOS**：13.0 以降
 
-1. SDKのバイナリファイルを[ダウンロード](https://github.com/Locationvalue/arutana_iOS_SDK/raw/refs/heads/main/Arutana.xcframework.zip)ください。
-2. ダウンロードした ZIP ファイルを解凍します。 `Arutana.xcframework` ディレクトリが存在することを確認します。
-3. `Arutana.xcframework` ディレクトリを、XCodeのプロジェクトに追加します。XCodeのプロジェクトナビゲータの任意の場所にドラッグ&ドロップするか、右クリック > Add Files to ... を選択し、"Copy items if needed"にチェックがついていることを確認して、Finish を押します。
-4. リンクした Arutana.xcframework の Embed を選択します。インストールする Arutana SDK により、設定値の指定が異なります。誤った指定をおこなっている場合、ケースによってはアプリ起動時にクラッシュが発生いたしますので、必ずご確認ください。
-    1. Xcode のプロジェクト設定画面を開いてください
-    2. 該当のアプリのターゲットを選択してください
-    3. General タブを選択し、Frameworks, Libraries, and Embedded Content までスクロールしてください
-    4. リンクしている Arutana.xcframework の Embed を Embed & Sign を選択し、ビルドをおこなってください
+---
+
+## 導入手順
+
+### 1. SDK をダウンロードする
+
+1. [こちらのリンク](https://github.com/Locationvalue/arutana_iOS_SDK/raw/refs/heads/main/Arutana.xcframework.zip)からSDKのバイナリファイルをダウンロードしてください。
+2. ダウンロードしたZIPファイルを解凍します。`Arutana.xcframework`ディレクトリが作成されていることを確認してください。
+
+### 2. SDKをXcodeプロジェクトに追加
+
+1. `Arutana.xcframework`ディレクトリを、Xcodeのプロジェクトに追加します。
+    - Xcodeのプロジェクトナビゲータ内で任意の場所にドラッグ&ドロップするか、プロジェクトナビゲータを右クリックして「Add Files to...」を選択します。
+    - "Copy items if needed"にチェックが入っていることを確認し、「Finish」をクリックします。
+
+### 3. Arutana SDKの設定
+
+1. リンクした`Arutana.xcframework`の「Embed」オプションを設定します。誤った設定を行うと、アプリ起動時にクラッシュが発生する可能性があるため、必ず正しい設定を行ってください。
+    - Xcodeの「プロジェクト設定画面」を開きます。
+    - 該当するアプリのターゲットを選択します。
+    - 「General」タブを選択し、下にスクロールして「Frameworks, Libraries, and Embedded Content」を見つけます。
+    - リンクした`Arutana.xcframework`の「Embed」オプションを「Embed & Sign」に設定します。
+
+2. 設定が完了したら、プロジェクトをビルドして設定を反映します。
+
+---
+
+## 注意事項
+
+- SDK導入時に発生するビルドエラーやアプリクラッシュの原因の多くは、`Embed`の設定に関連しています。設定後は必ずビルドとテストを行い、動作確認をしてください。
+- 対応バージョンに準拠していることを確認し、使用するSDKやターゲットiOSバージョンに応じて設定を見直してください。
+
+---
+
+これでSDKの導入が完了です。引き続きアプリケーションの開発を進めてください。
