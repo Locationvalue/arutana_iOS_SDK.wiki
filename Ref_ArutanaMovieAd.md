@@ -1,13 +1,13 @@
 # クラス: `ArutanaMovieAd`
 
 ## 概要
-`ArutanaMovieAd`クラスは、動画広告の表示、管理、イベントのハンドリングを行うクラスです。動画広告の受信、表示、タップ、フルスクリーン表示、クローズなどのイベントをデリゲート経由で通知します。
+`ArutanaMovieAd`クラスは、動画広告の表示、管理、イベントのハンドリングを行うクラスです。動画広告の受信、表示、タップ、フルスクリーン表示、クローズなどのイベントを処理します。
 
 ## パッケージ
 `Arutana`
 
 ## 継承関係
-`NSObject`を継承し、`ArutanaAPIClientDelegate`および`SFSafariViewControllerDelegate`プロトコルを実装しています。
+`NSObject`を継承しています。
 
 ## コンストラクタ
 
@@ -15,9 +15,6 @@
 - **説明**: `ArutanaMovieAd`クラスの新しいインスタンスを生成します。
 
 ## パブリックフィールド
-
-### `@objc public var delegate: ArutanaMovieAdDelegate?`
-- **説明**: `ArutanaMovieAdDelegate`プロトコルを実装したオブジェクトを設定することで、広告の受信、表示、タップなどのイベントを処理できます。
 
 ### `@objc public var rootViewController: UIViewController?`
 - **説明**: 広告を表示するためのルートビューコントローラを設定します。
@@ -55,41 +52,14 @@
   - `color`: テキストカラー
 
 ### `@objc public func dismiss()`
-- **説明**: 広告を非表示にします。非表示にした後、`delegate`を通じてクローズイベントを通知します。
+- **説明**: 広告を非表示にします。
 
 ### `@objc public func preload()`
 - **説明**: 広告を事前にロードします。非同期タスクで広告リクエストを行います。
 
 ### `@objc public func show()`
-- **説明**: 事前にロードされた広告を表示します。事前に広告がロードされていない場合は何も行いません。
+- **説明**: 事前にロードされた広告を表示します。事前に広告がロードされていない場合は何も行いません。`preload`メソッドで広告が事前に読み込まれていることを確認してください。
 
 ## 内部クラス
 
 なし
-
-## デリゲートメソッド (プロトコル実装)
-
-### `func arutanaAPIClientReceiveAd(ad: AdResponse.Placement.Ad)`
-- **説明**: `ArutanaAPIClientDelegate`プロトコルのメソッドで、広告の受信が成功した際に呼び出されます。受信した広告の情報を設定し、`aratunaMovieReceiveAd`イベントを通知します。
-
-### `func arutanaAPIClientFailedToReceiveAd(code: kArutanaErrorCode)`
-- **説明**: `ArutanaAPIClientDelegate`プロトコルのメソッドで、広告の受信に失敗した際に呼び出されます。失敗時の処理を行い、`aratunaMovieFailedToReceiveAd`イベントを通知します。
-
-### `public func safariViewControllerDidFinish(_ controller: SFSafariViewController)`
-- **説明**: `SFSafariViewControllerDelegate`プロトコルのメソッドで、Safari View Controllerが閉じられた時に呼び出されます。
-
-### `public func safariViewController(_ controller: SFSafariViewController, initialLoadDidRedirectTo URL: URL)`
-- **説明**: Safari View Controllerがリダイレクトされた時に呼び出され、広告の非表示処理を行います。
-
-## 関連プロトコル
-
-### `FloatingVideoViewControllerDelegate`
-- **説明**: 動画の開始、終了、クローズ、タップイベントを処理するために必要なメソッドを定義しています。このプロトコルを通じて広告の動作をより詳細に制御します。
-
-### メソッド:
-- `func startFullscreen()`
-- `func endFullscreen()`
-- `func closeAction()`
-- `func linkAction()`
-- `func videoEnd()`
-- `func trackers(event: VideoTrackersEvent)`
