@@ -51,6 +51,11 @@
 - **パラメータ**:
   - `color`: テキストカラー
 
+### `@objc(useSafeAreaInsets:) public func useSafeAreaInsets(_ use: Bool)`
+- **説明**: 広告の表示位置の決定において、SafeAreaを考慮するか否かを指定します。Trueの場合、SafeAreaを考慮した位置に表示されます。
+- **パラメータ**:
+  - `use`: 安全領域のインセットを使用する場合は`true`、使用しない場合は`false`
+
 ### `@objc public func dismiss()`
 - **説明**: 広告を非表示にします。
 
