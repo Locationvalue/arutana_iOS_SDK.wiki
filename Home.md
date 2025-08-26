@@ -3,7 +3,6 @@
 # 株式会社DearOneの提供するArutana SDKの実装マニュアル
 
 - [SDKマニュアル](https://github.com/Locationvalue/arutana_iOS_SDK/blob/main/doc/manual_home.md)
-- [SDKリファレンス](https://github.com/Locationvalue/arutana_iOS_SDK/blob/main/doc/references/references.md)
 
 ***
 
